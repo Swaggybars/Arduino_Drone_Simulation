@@ -46,6 +46,16 @@ public class DroneController : MonoBehaviour
         yaw = rb.rotation.eulerAngles.y;
     }
 
+    public void ResetFlight(Vector3 position, Quaternion rotation)
+    {
+        rb.position = position;
+        rb.rotation = rotation;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        yaw = rotation.eulerAngles.y;
+        if (model != null) model.localRotation = Quaternion.identity;
+    }
+
     private void FixedUpdate()
     {
         if (input == null) return;

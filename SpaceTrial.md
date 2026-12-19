@@ -1,0 +1,28 @@
+# Orbit 01 — Üç halkalı deneme parkuru
+
+Unity 6000.6.0f1 içinde `Assets/Scenes/SpaceTrial.unity` sahnesini açıp Play düğmesine basın. Eski uçuş sahnesi `DroneScene` ayrı kalır. Giriş sistemi değişikliğinden sonra Unity yeniden başlatma isterse açık çalışmalarınızı kaydedin. Windows için eski Input Manager ve .NET Framework seçilidir.
+
+WASD ile yatay hareket edin, Q/E ile dönün. Space yükseltir, sol Shift alçaltır. R tuşu konumu, yönü, hızı ve turu sıfırlar. En iyi süre sahne açık kaldığı sürece korunur.
+
+Süre ilk konum değişiminde başlar. Drone merkezinin halkayı yerel +Z yönünde kesmesi gerekir. Çerçeve görseldir. Yanlış yönde veya sıra dışında geçiş süreyi durdurmaz. Kaçırdığınız halkanın önüne dönüp yeniden geçebilirsiniz.
+
+| Halka | Konum (X, Y, Z) | Rota |
+| --- | --- | --- |
+| 01 | 0, 7, 26 | Düz ilerleyin |
+| 02 | 11, 11, 59 | Sağa kayıp yükselin |
+| 03 | -5, 8, 94 | Sola kayıp alçalın |
+
+Halkaların sırasını `Orbit | Time trial` nesnesindeki `SpaceTrial.rings` listesi belirler. Yeni halkaları `Assets/SpaceTrial/Checkpoint.prefab` üzerinden ekleyin. İç yarıçap 6 Unity birimidir.
+
+## Oynanış kontrolü
+
+- [ ] Havada sabit dururken süre sıfırda kalır.
+- [ ] Yeşil halka geçilince söner ve ikinci halka yeşile döner.
+- [ ] Açıklığın dışından, tersten veya sıra atlayarak geçiş sayılmaz.
+- [ ] İkinci geçişten sonra son halka altın rengine döner.
+- [ ] Son geçişte sayaç durur ve en iyi tur süresi görünür.
+- [ ] R ile yeniden başlatınca süre ve halka sayısı sıfırlanır.
+
+## Kaynaklar
+
+[Kenney Space Kit 1.0](https://opengameart.org/content/space-kit) paketinin 76 FBX modeli ve üç dokusu `Assets/ThirdParty/KenneySpaceKit` altındadır. [CC0 lisansı](Assets/ThirdParty/KenneySpaceKit/License.txt) pakete dahildir. FBX materyalleri Unity URP için `Assets/SpaceTrial/Materials` klasörüne bağlandı. Halkalar ve gökyüzü bu parkur için oluşturuldu.

@@ -4,7 +4,7 @@ Unity 6000.6.0f1 içinde `Assets/Scenes/SpaceTrial.unity` sahnesini açıp Play 
 
 WASD ile yatay hareket edin, Q/E ile dönün. Space yükseltir, sol Shift alçaltır. R tuşu konumu, yönü, hızı ve turu sıfırlar. En iyi süre sahne açık kaldığı sürece korunur.
 
-Süre ilk konum değişiminde başlar. Drone merkezinin halkayı yerel +Z yönünde kesmesi gerekir. Çerçeve görseldir. Yanlış yönde veya sıra dışında geçiş süreyi durdurmaz. Kaçırdığınız halkanın önüne dönüp yeniden geçebilirsiniz.
+Süre ilk konum değişiminde başlar. Drone merkezinin halkayı yerel +Z yönünde kesmesi gerekir. Çerçeveye çarparsanız geri çekilip yeniden hizalanabilirsiniz. Çarpışma hasar vermez. Kronometre ek süre cezası olmadan çalışmaya devam eder. Yanlış yönde veya sıra dışında geçiş sayılmaz.
 
 | Halka | Konum (X, Y, Z) | Rota |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ Halkaların sırasını `Orbit | Time trial` nesnesindeki `SpaceTrial.rings` lis
 
 - [ ] Havada sabit dururken süre sıfırda kalır.
 - [ ] Yeşil halka geçilince söner ve ikinci halka yeşile döner.
+- [ ] Önden çarpınca drone durur. Kenara sürtünmek tek başına geçiş sayılmaz.
+- [ ] Çarpışmadan sonra geri çekilip ortadan geçince halka bir kez sayılır.
 - [ ] Açıklığın dışından, tersten veya sıra atlayarak geçiş sayılmaz.
 - [ ] İkinci geçişten sonra son halka altın rengine döner.
 - [ ] Son geçişte sayaç durur ve en iyi tur süresi görünür.

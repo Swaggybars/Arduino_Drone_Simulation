@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 4326703809987621583}
   - component: {fileID: 3283831881387348948}
   - component: {fileID: 8649252042329634668}
+  - component: {fileID: 9099406202657651852}
   m_Layer: 0
   m_Name: Frame
   m_TagString: Untagged
@@ -180,6 +181,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &9099406202657651852
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295688801812422740}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 5300a4062b419d546ba87e874f867a80, type: 2}
 --- !u!1 &553363886600464568
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,6 +842,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4595888593483601133}
+  - component: {fileID: 5877323010363252910}
   m_Layer: 0
   m_Name: Clamp
   m_TagString: Untagged
@@ -844,6 +868,27 @@ Transform:
   - {fileID: 7092942608532150936}
   m_Father: {fileID: 4651318570436920043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5877323010363252910
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3792707780922305909}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.97000027, y: 1.55, z: 1.23}
+  m_Center: {x: 6.84, y: 0, z: 0}
 --- !u!1 &4444755896847265302
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,6 +898,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6951975633019119788}
+  - component: {fileID: 1401321866736607598}
   m_Layer: 0
   m_Name: Clamp
   m_TagString: Untagged
@@ -878,6 +924,27 @@ Transform:
   - {fileID: 9025046956333564263}
   m_Father: {fileID: 4651318570436920043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1401321866736607598
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4444755896847265302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.97000027, y: 1.55, z: 1.23}
+  m_Center: {x: 6.84, y: 0, z: 0}
 --- !u!1 &5108463070531380724
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,6 +1044,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2032136538736065142}
+  - component: {fileID: 6256029036642042431}
   m_Layer: 0
   m_Name: Clamp
   m_TagString: Untagged
@@ -1002,6 +1070,27 @@ Transform:
   - {fileID: 8781477086035930271}
   m_Father: {fileID: 4651318570436920043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &6256029036642042431
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5366873764072488130}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.97000027, y: 1.55, z: 1.23}
+  m_Center: {x: 6.84, y: 0, z: 0}
 --- !u!1 &5416315060624283175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1610,6 +1699,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8657318724669201303}
+  - component: {fileID: 643330123849450253}
   m_Layer: 0
   m_Name: Clamp
   m_TagString: Untagged
@@ -1635,6 +1725,27 @@ Transform:
   - {fileID: 3150733081180143992}
   m_Father: {fileID: 4651318570436920043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &643330123849450253
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6941993680796220989}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.97000027, y: 1.55, z: 1.23}
+  m_Center: {x: 6.84, y: 0, z: 0}
 --- !u!1 &8673149023041745204
 GameObject:
   m_ObjectHideFlags: 0

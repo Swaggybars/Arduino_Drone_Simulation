@@ -1,43 +1,44 @@
-# Orbit 01 — 12 halkalı zaman yarışı
+# Orbit • Drone Racing
 
-Unity 6000.6.0f1 içinde `Assets/Scenes/SpaceTrial.unity` sahnesini açıp Play düğmesine basın. Eski uçuş sahnesi `DroneScene` ayrı kalır. Giriş sistemi değişikliğinden sonra Unity yeniden başlatma isterse açık çalışmalarınızı kaydedin. Windows için eski Input Manager ve .NET Framework seçilidir.
+Unity 6000.6.0f1 ile `Assets/Scenes/SpaceTrial.unity` sahnesini açın ve Play'e basın. Windows derlemesi de bu sahneyle başlar. `DroneScene` bağımsız uçuş denemeleri için duruyor.
 
-WASD ile yatay hareket edin, Q/E ile dönün. Space yükseltir, sol Shift alçaltır. R tuşu konumu, yönü, hızı ve turu sıfırlar. En iyi süre sahne açık kaldığı sürece korunur.
+## Ana menü ve yarışlar
 
-Süre ilk konum değişiminde başlar. Drone merkezinin halkayı yerel +Z yönünde kesmesi gerekir. Çerçeveye çarparsanız geri çekilip yeniden hizalanabilirsiniz. Çarpışma hasar vermez. Kronometre ek süre cezası olmadan çalışmaya devam eder. Yanlış yönde veya sıra dışında geçiş sayılmaz.
+Kartlara tıklayın, yukarı/aşağı ve Enter ile seçin veya 1, 2, 3 tuşlarından birine basın.
 
-## Rota
-
-Başlangıç ile bitiş arasında halka merkezlerinden geçen hat yaklaşık 526 metre. Mavi halkalar sırada bekler. Yeşil halkayı hedefleyin. Son halka aktif olduğunda altın rengine döner. Zemindeki oklar yatay rotayı gösterir.
-
-| Halka | Konum (X, Y, Z) | Manevra |
+| Tuş | Mod | Hedef |
 | --- | --- | --- |
-| 01 | 0, 7, 26 | Düz ilerleyin |
-| 02 | 11, 11, 59 | Sağa kayıp yükselin |
-| 03 | -5, 8, 94 | Sola kayıp alçalın |
-| 04 | -11, 15, 134 | Sol taraftan yük sahasına yükselin |
-| 05 | 2, 23, 178 | Kemerlerin ortasına dönüp en yüksek halkaya çıkın |
-| 06 | 16, 17, 218 | Sağa doğru alçalın |
-| 07 | -10, 12, 264 | Kayalık alana girerken sola geçin |
-| 08 | 13, 9, 309 | Alçaktan sağa kayın |
-| 09 | -13, 16, 352 | Tekrar yükselip sola geçin |
-| 10 | -7, 22, 396 | Hangar girişine doğru tırmanın |
-| 11 | 6, 14, 444 | Kemerlerden geçerken sağa kayıp alçalın |
-| 12 | 6, 8, 490 | Yönü koruyup damalı kapıdaki altın halkaya alçalın |
+| 1 | Kapalı Devre | İlk halka süreyi başlatır. 38 halkalık devreyi tamamlayıp aynı halkadan geçtiğinizde tur kaydedilir. Hızınızı koruyarak yeni tura başlarsınız. |
+| 2 | Endless | İlk halkadan sonra rota her denemede değişir. İlk 45 geçiş boyunca halkalar küçülür ve manevra alanı genişler. Hedefi geçmeden 6 metre arkasına uçarsanız deneme biter. |
+| 3 | Time Attack | İlk hareketle 30 saniye geri saymaya başlar. Geçiş başına bonus 2,50 saniyeden başlayıp her halkada 0,05 saniye azalır. Alt sınır 0,65 saniyedir. Devre tekrar eder, süre bitince geçilen halka sayısı kaydedilir. |
 
-Halkaların sırasını `Orbit | Time trial` nesnesindeki `SpaceTrial.rings` listesi belirler. Yeni halkaları `Assets/SpaceTrial/Checkpoint.prefab` üzerinden ekleyin. İç yarıçap 6 Unity birimidir. Pist modülleri `Assets/SpaceTrial/Course` altında. Halka konumunu değiştirirseniz ilgili destek ve zemin oklarını da taşıyın.
+Kapalı Devre'de ara fark, aynı noktada en iyi turunuza göre geçen süre farkıdır. Eksi değer önde olduğunuzu gösterir. En iyi tur ve ara süreleri ile diğer iki moddaki en yüksek halka sayıları cihazda PlayerPrefs ile saklanır.
+
+## Kontroller
+
+- **W/S** ileri ve geri, **A/D** yanlara hareket, **Q/E** gövdeyi döndürme.
+- **Space** yükselme, **sol Shift** alçalma.
+- **R** seçili modu sıfırlar. **Esc** duraklatır ve devam ettirir. Duraklama ve sonuç ekranlarında **M** ana menüyü açar.
+- Yeşil halkayı önden geçin. Maviler sonraki hedeflerdir. Kapalı devrede tur çizgisine geri dönerken ilk halka altın rengi olur. Çerçeve katıdır. Çarpışma hasar veya süre cezası vermez.
+- Takip kamerasının görüş açısı hızla birlikte 70° ile 85° arasında değişir. Yatay hız 22 m/sn, dikey hız 10 m/sn ve dönüş hızı 160°/sn ile sınırlıdır.
+
+## Pist ve kod
+
+- `Circuit/Outbound` altında ilk 12 halkalı slalom ve 7 halkalı viraj bulunur. `CircuitHalf` oyun başlarken bu yarıyı 180° döndürerek dönüş hattını oluşturur. Halka sırası Inspector'daki `rings` dizisidir. Rotayı değiştirirseniz rekor anahtarını da güncelleyin.
+- `EndlessCourse` pistin 10 bölümünü yeniden kullanır. `Outpost0–2` prefabrik dekorları ve Kenney modelleri pistin kenarındadır.
+- `SpaceTrial` zamanlamayı, modları ve geçişleri yönetir. `TrialHud` arayüzü çizer. `RaceRecords` rekorları tutar. `CheckpointRing` fizik adımları arasındaki geçiş anını hesaplar.
+- `DroneController`, `IDroneInput` üzerinden giriş alır. Şimdilik klavye bağlıdır. MPU6050 donanımıyla test yapılmadı.
 
 ## Oynanış kontrolü
 
-- [ ] Havada sabit dururken süre sıfırda kalır.
-- [ ] Yeşil halka geçilince söner ve ikinci halka yeşile döner.
-- [ ] Önden çarpınca drone durur. Kenara sürtünmek tek başına geçiş sayılmaz.
-- [ ] Çarpışmadan sonra geri çekilip ortadan geçince halka bir kez sayılır.
-- [ ] Açıklığın dışından, tersten veya sıra atlayarak geçiş sayılmaz.
-- [ ] Üçüncü geçişte süre devam eder ve dördüncü halka yeşile döner.
-- [ ] On birinci geçişten sonra son halka altın rengine döner.
-- [ ] Son geçişte sayaç durur ve en iyi tur süresi görünür.
-- [ ] R ile yeniden başlatınca süre ve halka sayısı sıfırlanır.
+- [ ] Menüde drone sabit kalıyor ve üç kart da fareyle veya klavyeyle açılıyor.
+- [ ] Hızlanma, frenleme, yan hareket ve Q/E dönüşleri rahat kontrol ediliyor.
+- [ ] Çerçeveye çarpma, ters geçiş ve hedef atlama puan vermiyor.
+- [ ] Kapalı Devre'de ikinci tur başlıyor ve ara fark görünüyor.
+- [ ] Endless'ta pist yenileniyor ve halka kaçırılınca sonuç ekranı geliyor.
+- [ ] Time Attack'ta süre ekleniyor ve sıfırda sonuç ekranı geliyor.
+- [ ] Duraklatma süreyi donduruyor. Yeniden başlatınca konum ve hız sıfırlanıyor.
+- [ ] Oyunu tekrar açınca her modun kendi rekoru görünüyor.
 
 ## Kaynaklar
 

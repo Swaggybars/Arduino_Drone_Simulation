@@ -13,8 +13,8 @@ public class KeyboardInput : MonoBehaviour, IDroneInput
 
     private void Update()
     {
-        Pitch = Input.GetAxis("Vertical");
-        Roll = Input.GetAxis("Horizontal");
+        Pitch = Input.GetAxisRaw("Vertical");
+        Roll = Input.GetAxisRaw("Horizontal");
         Yaw = (Input.GetKey(KeyCode.E) ? 1f : 0f) - (Input.GetKey(KeyCode.Q) ? 1f : 0f);
         Throttle = (Input.GetKey(KeyCode.Space) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftShift) ? 1f : 0f);
     }

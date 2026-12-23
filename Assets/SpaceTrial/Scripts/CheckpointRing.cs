@@ -6,10 +6,10 @@ public class CheckpointRing : MonoBehaviour
     [SerializeField] private Material upcoming, active, finish, passed;
     [SerializeField, Min(0.1f)] private float innerRadius = 6f;
 
-    public void SetState(int index, int target, int count)
+    public void SetState(bool isTarget, bool isPassed = false, bool isFinish = false)
     {
-        lightBand.sharedMaterial = index < target ? passed :
-            index == target ? (index == count - 1 ? finish : active) : upcoming;
+        lightBand.sharedMaterial = isTarget ? (isFinish ? finish : active) :
+            isPassed ? passed : upcoming;
     }
 
     // Drone merkezi, halkanın yerel -Z tarafından +Z tarafına geçmeli.

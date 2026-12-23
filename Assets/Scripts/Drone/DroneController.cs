@@ -16,15 +16,17 @@ public class DroneController : MonoBehaviour
     [SerializeField] private Transform model;
 
     [Header("Hareket")]
-    [SerializeField] private float maxHorizontalSpeed = 12f;
-    [SerializeField] private float climbSpeed = 6f;
-    [SerializeField] private float yawSpeed = 90f;      // derece/sn
+    [SerializeField] private float maxHorizontalSpeed = 22f;
+    public float MaxHorizontalSpeed => maxHorizontalSpeed;
+    [SerializeField] private float climbSpeed = 10f;
+    [SerializeField] private float yawSpeed = 160f;      // derece/sn
     [Tooltip("Büyük değer = daha çevik, küçük değer = daha ağır")]
-    [SerializeField] private float acceleration = 4f;
+    [SerializeField] private float acceleration = 12f;
+    [SerializeField] private float braking = 16f;
 
     [Header("Görsel eğim")]
-    [SerializeField] private float maxTiltAngle = 25f;
-    [SerializeField] private float tiltSmoothing = 8f;
+    [SerializeField] private float maxTiltAngle = 35f;
+    [SerializeField] private float tiltSmoothing = 16f;
 
     private Rigidbody rb;
     private IDroneInput input;
@@ -71,7 +73,8 @@ public class DroneController : MonoBehaviour
         Vector3 targetVelocity = horizontal + Vector3.up * (input.Throttle * climbSpeed);
 
         // Kare hızından bağımsız yumuşak geçiş
-        float t = 1f - Mathf.Exp(-acceleration * Time.fixedDeltaTime);
+        float response = targetVelocity.sqrMagnitude < 0.001f ? braking : acceleration;
+        float t = 1f - Mathf.Exp(-response * Time.fixedDeltaTime);
         rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVelocity, t);
     }
 
